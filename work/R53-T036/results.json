@@ -1,0 +1,143 @@
+{
+  "task": "R53-T036",
+  "exercise": "exercises/practice/kindergarten-garden",
+  "resolved_paths": {
+    "solution": "kindergarten-garden.js",
+    "test": "kindergarten-garden.spec.js",
+    "example": ".meta/proof.ci.js"
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.13.0",
+    "npm": "11.20.0"
+  },
+  "learner_stub_unsolved": true,
+  "implementations_structurally_distinct": true,
+  "implementations_assertion_parity": true,
+  "named_cases": [
+    {
+      "case": "garden with single student",
+      "input": {
+        "diagram": "RC\nGG",
+        "student": "Alice"
+      },
+      "expected": [
+        "radishes",
+        "clover",
+        "grass",
+        "grass"
+      ],
+      "reference_status": "passed",
+      "alternative_status": "passed",
+      "agreed": true
+    },
+    {
+      "case": "different garden with single student",
+      "input": {
+        "diagram": "VC\nRC",
+        "student": "Alice"
+      },
+      "expected": [
+        "violets",
+        "clover",
+        "radishes",
+        "clover"
+      ],
+      "reference_status": "passed",
+      "alternative_status": "passed",
+      "agreed": true
+    },
+    {
+      "case": "garden with two students",
+      "input": {
+        "diagram": "VVCG\nVVRC",
+        "student": "Bob"
+      },
+      "expected": [
+        "clover",
+        "grass",
+        "radishes",
+        "clover"
+      ],
+      "reference_status": "passed",
+      "alternative_status": "passed",
+      "agreed": true
+    }
+  ],
+  "runs": {
+    "reference": {
+      "mode": "reference",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/2s/_7913dyn4hq6rdgs5y1fb4nh0000gn/T/r53_t036_reference_6ol1ue89/jest-output.json",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 22,
+        "executed": 22,
+        "passed": 22,
+        "failed": 0
+      },
+      "verdict": "pass",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "pass"
+    },
+    "alternative": {
+      "mode": "alternative",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/2s/_7913dyn4hq6rdgs5y1fb4nh0000gn/T/r53_t036_alternative_om8gjqpp/jest-output.json",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 22,
+        "executed": 22,
+        "passed": 22,
+        "failed": 0
+      },
+      "verdict": "pass",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "pass"
+    },
+    "failing_impl": {
+      "mode": "failing_impl",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/2s/_7913dyn4hq6rdgs5y1fb4nh0000gn/T/r53_t036_failing_impl_q247wusi/jest-output.json",
+      "child_return_code": 1,
+      "counts": {
+        "total_in_suite": 22,
+        "executed": 22,
+        "passed": 0,
+        "failed": 22
+      },
+      "verdict": "fail_assertion",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "fail_assertion"
+    },
+    "zero_tests": {
+      "mode": "zero_tests",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/2s/_7913dyn4hq6rdgs5y1fb4nh0000gn/T/r53_t036_zero_tests_1vltu299/jest-output.json -t __NO_SUCH_GARDEN_TEST__",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 22,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0
+      },
+      "verdict": "fail_zero_tests",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "fail_zero_tests"
+    }
+  },
+  "hint_audit": {
+    "exists": true,
+    "path": "exercises/practice/kindergarten-garden/.docs/hints.md",
+    "checks": {
+      "mentions_single_student_1": true,
+      "mentions_single_student_2": true,
+      "mentions_two_students": true,
+      "discusses_tradeoffs": true,
+      "avoids_full_solution_listing": true
+    },
+    "passed": true
+  },
+  "all_learner_hashes_identical": true,
+  "all_temp_dirs_cleaned": true
+}
