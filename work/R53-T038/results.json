@@ -1,0 +1,103 @@
+{
+  "task": "R53-T038",
+  "exercise": "exercises/practice/pangram",
+  "resolved_paths": {
+    "solution": [
+      "pangram.js"
+    ],
+    "test": [
+      "pangram.spec.js"
+    ],
+    "example": [
+      ".meta/proof.ci.js"
+    ],
+    "editor": []
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.13.0",
+    "npm": "11.20.0"
+  },
+  "metadata_validation": [
+    {
+      "fixture": "real_config",
+      "expected_valid": true,
+      "actual_valid": true,
+      "resolved_paths": {
+        "solution": [
+          "pangram.js"
+        ],
+        "test": [
+          "pangram.spec.js"
+        ],
+        "example": [
+          ".meta/proof.ci.js"
+        ],
+        "editor": []
+      },
+      "passed": true
+    },
+    {
+      "fixture": "missing_reference",
+      "expected_valid": false,
+      "expected_reason": "missing_reference_file",
+      "actual_valid": false,
+      "actual_reason": "missing_reference_file",
+      "detail": "Missing example file: .meta/missing-proof.ci.js",
+      "passed": true
+    },
+    {
+      "fixture": "missing_test",
+      "expected_valid": false,
+      "expected_reason": "missing_test_file",
+      "actual_valid": false,
+      "actual_reason": "missing_test_file",
+      "detail": "Missing test file: missing-pangram.spec.js",
+      "passed": true
+    },
+    {
+      "fixture": "outside_exercise",
+      "expected_valid": false,
+      "expected_reason": "outside_exercise_path",
+      "actual_valid": false,
+      "actual_reason": "outside_exercise_path",
+      "detail": "Traversal or absolute path in files.editor: ../micro-blog/micro-blog.js",
+      "passed": true
+    }
+  ],
+  "learner_stub_unsolved": true,
+  "maintenance_doc_checks": {
+    "exists": true,
+    "names_stub": true,
+    "names_reference": true,
+    "names_test": true,
+    "distinguishes_generated": true
+  },
+  "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/2s/_7913dyn4hq6rdgs5y1fb4nh0000gn/T/r53_t038_pangram_dlwx3kww/jest.json",
+  "return_code": 0,
+  "test_counts": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "named_cases": [
+    {
+      "case": "empty sentence",
+      "input": "",
+      "expected": false,
+      "actual_status": "passed"
+    },
+    {
+      "case": "perfect lower case",
+      "input": "abcdefghijklmnopqrstuvwxyz",
+      "expected": true,
+      "actual_status": "passed"
+    },
+    {
+      "case": "only lower case",
+      "input": "the quick brown fox jumps over the lazy dog",
+      "expected": true,
+      "actual_status": "passed"
+    }
+  ]
+}
