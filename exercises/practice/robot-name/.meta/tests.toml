@@ -1,0 +1,58 @@
+# Canonical test cases for robot-name
+#
+# Exercism problem-specifications does not define a canonical-data.json for
+# robot-name due to the random, stateful, and uniqueness requirements inherent
+# to robot factory name generation.
+#
+# Consequently, there are 0 canonical case entries in problem-specifications
+# and 0 canonical exclusions.
+#
+# Below are the test case definitions corresponding to the existing test suite
+# in exercises/practice/robot-name/robot-name.spec.js with rationale for their
+# JavaScript behavior and runner inclusion.
+
+[2e527f1c-4906-5a9f-895d-c250698f2c04]
+description = "has a name"
+# Rationale: Verifies that a new Robot instance provides a name property conforming to /^[A-Z]{2}\d{3}$/.
+comment = "Validates that a newly constructed Robot instance generates a name matching the track format /^[A-Z]{2}\\d{3}$/ using property getter access robot.name."
+
+[075bd829-e244-5d01-bd88-70bc9a56fc0b]
+description = "name is the same each time"
+# Rationale: Verifies getter idempotence and referential stability across repeated reads without reset.
+comment = "Verifies idempotency and referential stability of the robot.name getter across multiple reads without calling reset()."
+
+[dd4f91bb-6a91-5a31-a0be-0fda2bc696a6]
+description = "different robots have different names"
+# Rationale: Verifies cross-instance collision avoidance so two concurrent Robot instances receive distinct names.
+comment = "Ensures cross-instance name collision avoidance such that two distinct Robot instances instantiated concurrently do not receive the same name."
+
+[62b960d4-0d5d-5d86-9ad2-93fbfe1bb260]
+description = "is able to reset the name"
+# Rationale: Verifies that calling robot.reset() wipes the name and generates a new valid distinct name.
+comment = "Verifies that calling robot.reset() clears the current identifier and assigns a new valid name conforming to the regex that differs from the original name."
+
+[394da2c2-ccad-554d-b507-4fc393fcd18e]
+description = "should set a unique name after reset"
+# Rationale: Tests that 10,000 repeated resets yield 10,001 unique names collected into a Set without collision.
+comment = "Tests that repeated invocations of robot.reset() over 10,000 cycles produce unique names recorded in a Set without internal collisions."
+
+[2d04c048-6fb1-59c6-9fff-5ee9b1e8e252]
+description = "internal name cannot be modified"
+# Rationale: Enforces property read-only encapsulation; mutation throws a TypeError under strict mode.
+comment = "Enforces encapsulation: mutating robot.name directly throws a TypeError under strict mode or setter restriction."
+
+[b0f9df22-acf1-5b37-a301-9e5a96f42624]
+description = "new names should not be sequential"
+# Rationale: Verifies pseudo-randomness across separate instances using areSequential() character code and numeric offset deltas.
+comment = "Verifies non-predictability across successive Robot instantiations using areSequential() character code and numeric offset delta checks."
+
+[b191821e-c391-5b93-b5a8-1a72924f4b87]
+description = "names from reset should not be sequential"
+# Rationale: Verifies pseudo-randomness across sequential reset() calls on a single instance.
+comment = "Verifies that successive names assigned to the same instance across robot.reset() invocations do not follow a sequential progression."
+
+[5badcff6-3ace-549c-a6cd-c7acf4ca7a0a]
+description = "all the names can be generated"
+# Rationale: Exhaustive verification of full 676,000 permutation capacity. Excluded from default suite due to runtime/memory overhead.
+include = false
+comment = "Optional test excluded from automated runner due to high memory allocation and execution time (~8s) for generating all 676,000 unique names in JavaScript."

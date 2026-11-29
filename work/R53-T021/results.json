@@ -1,0 +1,142 @@
+{
+  "task": "R53-T021",
+  "exercise": "exercises/practice/robot-name",
+  "tool_versions": {
+    "python": "3.15.2",
+    "node": "v26.13.0",
+    "pnpm": "9.15.2",
+    "npm": "11.20.0"
+  },
+  "checks": {
+    "config_resolution": {
+      "status": "PASS",
+      "files": {
+        "solution": ["robot-name.js"],
+        "test": ["robot-name.spec.js"],
+        "example": [".meta/proof.ci.js"]
+      }
+    },
+    "tests_toml": {
+      "status": "PASS",
+      "summary": {
+        "total_entries": 9,
+        "included_count": 8,
+        "excluded_count": 1,
+        "canonical_cases": 0,
+        "canonical_exclusions": 0,
+        "entries": {
+          "has a name": {
+            "uuid": "2e527f1c-4906-5a9f-895d-c250698f2c04",
+            "description": "has a name",
+            "include": true,
+            "comment": "Validates that a newly constructed Robot instance generates a name matching the track format /^[A-Z]{2}\\d{3}$/ using property getter access robot.name."
+          },
+          "name is the same each time": {
+            "uuid": "075bd829-e244-5d01-bd88-70bc9a56fc0b",
+            "description": "name is the same each time",
+            "include": true,
+            "comment": "Verifies idempotency and referential stability of the robot.name getter across multiple reads without calling reset()."
+          },
+          "different robots have different names": {
+            "uuid": "dd4f91bb-6a91-5a31-a0be-0fda2bc696a6",
+            "description": "different robots have different names",
+            "include": true,
+            "comment": "Ensures cross-instance name collision avoidance such that two distinct Robot instances instantiated concurrently do not receive the same name."
+          },
+          "is able to reset the name": {
+            "uuid": "62b960d4-0d5d-5d86-9ad2-93fbfe1bb260",
+            "description": "is able to reset the name",
+            "include": true,
+            "comment": "Verifies that calling robot.reset() clears the current identifier and assigns a new valid name conforming to the regex that differs from the original name."
+          },
+          "should set a unique name after reset": {
+            "uuid": "394da2c2-ccad-554d-b507-4fc393fcd18e",
+            "description": "should set a unique name after reset",
+            "include": true,
+            "comment": "Tests that repeated invocations of robot.reset() over 10,000 cycles produce unique names recorded in a Set without internal collisions."
+          },
+          "internal name cannot be modified": {
+            "uuid": "2d04c048-6fb1-59c6-9fff-5ee9b1e8e252",
+            "description": "internal name cannot be modified",
+            "include": true,
+            "comment": "Enforces encapsulation: mutating robot.name directly throws a TypeError under strict mode or setter restriction."
+          },
+          "new names should not be sequential": {
+            "uuid": "b0f9df22-acf1-5b37-a301-9e5a96f42624",
+            "description": "new names should not be sequential",
+            "include": true,
+            "comment": "Verifies non-predictability across successive Robot instantiations using areSequential() character code and numeric offset delta checks."
+          },
+          "names from reset should not be sequential": {
+            "uuid": "b191821e-c391-5b93-b5a8-1a72924f4b87",
+            "description": "names from reset should not be sequential",
+            "include": true,
+            "comment": "Verifies that successive names assigned to the same instance across robot.reset() invocations do not follow a sequential progression."
+          },
+          "all the names can be generated": {
+            "uuid": "5badcff6-3ace-549c-a6cd-c7acf4ca7a0a",
+            "description": "all the names can be generated",
+            "include": false,
+            "comment": "Optional test excluded from automated runner due to high memory allocation and execution time (~8s) for generating all 676,000 unique names in JavaScript."
+          }
+        }
+      }
+    },
+    "maintenance_doc": {
+      "status": "PASS",
+      "path": "docs/maintenance/robot-name.md"
+    },
+    "reference_execution": {
+      "status": "PASS",
+      "exit_code": 0,
+      "test_counts": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 1,
+        "total": 9
+      },
+      "named_cases_verified": [
+        "has a name",
+        "name is the same each time",
+        "different robots have different names"
+      ]
+    },
+    "learner_stub_unsolved": {
+      "status": "PASS",
+      "exit_code": 1,
+      "test_counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 8,
+        "total": 9
+      }
+    },
+    "failure_propagation": {
+      "status": "PASS",
+      "exit_code": 1,
+      "test_counts": {
+        "passed": 2,
+        "failed": 6,
+        "skipped": 1,
+        "total": 9
+      }
+    },
+    "zero_test_guard": {
+      "status": "PASS",
+      "exit_code": 1,
+      "test_counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "total": 0
+      },
+      "guard_verified": true
+    },
+    "working_tree_integrity": {
+      "status": "PASS",
+      "solution_sha256": "e78b443880e08b82c24a79dc09177fca3887b3b6a4cd03f189b47bc045649bf4",
+      "spec_sha256": "cc97a13b8896756f139039026254b76963205c2b70a9e70af8381934f1817a4f"
+    }
+  },
+  "status": "SUCCESS"
+}
