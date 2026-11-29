@@ -1,0 +1,29 @@
+{
+  "exercise": "practice/parallel-letter-frequency",
+  "rev": "origin/main",
+  "rev_sha": "70364d04ee58ae548fb2a14603d1dc1d46ddc8c1",
+  "normalization": "identity (no timestamps or run-specific tokens exist in prepare() outputs)",
+  "reproducible": true,
+  "files": {
+    "parallel-letter-frequency.js": {
+      "copy1_sha256": "d69c58c2aacc955d8b32b47d8b0ececf5beb936ffa4d2e572805af20e0025e1d",
+      "copy2_sha256": "d69c58c2aacc955d8b32b47d8b0ececf5beb936ffa4d2e572805af20e0025e1d",
+      "identical": true,
+      "byte_length": 1125,
+      "diff": ""
+    },
+    "parallel-letter-frequency.spec.js": {
+      "copy1_sha256": "cefd8746fdcad37e16908d49111882a55c4c9f416fe1028746364f17958c532f",
+      "copy2_sha256": "cefd8746fdcad37e16908d49111882a55c4c9f416fe1028746364f17958c532f",
+      "identical": true,
+      "byte_length": 17494,
+      "diff": "",
+      "equals_enable_all": true
+    }
+  },
+  "anchor_cases_verified": {
+    "no texts": true,
+    "one text with one letter": true,
+    "one text with multiple letters": true
+  }
+}
