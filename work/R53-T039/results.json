@@ -1,0 +1,160 @@
+{
+  "task": "R53-T039",
+  "exercise": "exercises/practice/satellite",
+  "resolved_paths": {
+    "solution": "satellite.js",
+    "test": "satellite.spec.js",
+    "example": ".meta/proof.ci.js"
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.13.0",
+    "npm": "11.20.0"
+  },
+  "learner_stub_unsolved": true,
+  "named_cases": [
+    {
+      "case": "Empty tree",
+      "input": {
+        "preorder": [],
+        "inorder": []
+      },
+      "expected": {},
+      "actual_status": "passed"
+    },
+    {
+      "case": "Tree with one item",
+      "input": {
+        "preorder": [
+          "a"
+        ],
+        "inorder": [
+          "a"
+        ]
+      },
+      "expected": {
+        "value": "a",
+        "left": {},
+        "right": {}
+      },
+      "actual_status": "passed"
+    },
+    {
+      "case": "Tree with many items",
+      "input": {
+        "preorder": [
+          "a",
+          "i",
+          "x",
+          "f",
+          "r"
+        ],
+        "inorder": [
+          "i",
+          "a",
+          "f",
+          "x",
+          "r"
+        ]
+      },
+      "expected": {
+        "value": "a",
+        "left": {
+          "value": "i",
+          "left": {},
+          "right": {}
+        },
+        "right": {
+          "value": "x",
+          "left": {
+            "value": "f",
+            "left": {},
+            "right": {}
+          },
+          "right": {
+            "value": "r",
+            "left": {},
+            "right": {}
+          }
+        }
+      },
+      "actual_status": "passed"
+    }
+  ],
+  "runs": {
+    "real_reference": {
+      "scenario": "real_reference",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/2s/_7913dyn4hq6rdgs5y1fb4nh0000gn/T/r53_t039_real_reference_7ijbvpcn/jest-output.json",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 9,
+        "executed": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped_or_pending": 0
+      },
+      "runner_verdict": "pass",
+      "temp_dir_cleaned": true,
+      "hashes_before": {
+        "satellite.js": "8e002cbb823ad9e354c9c3ad17e02b8bab475c74ff1c338fd04e5a008f4f208a",
+        "satellite.spec.js": "cf6e8cc14c1454a3b0b1d81cbeccf022ddbb166aa659c9affc05242f790eae75"
+      },
+      "hashes_after": {
+        "satellite.js": "8e002cbb823ad9e354c9c3ad17e02b8bab475c74ff1c338fd04e5a008f4f208a",
+        "satellite.spec.js": "cf6e8cc14c1454a3b0b1d81cbeccf022ddbb166aa659c9affc05242f790eae75"
+      },
+      "hashes_identical": true,
+      "expected_verdict": "pass"
+    },
+    "failing_reference": {
+      "scenario": "failing_reference",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/2s/_7913dyn4hq6rdgs5y1fb4nh0000gn/T/r53_t039_failing_reference_0i2k5e7a/jest-output.json",
+      "child_return_code": 1,
+      "counts": {
+        "total_in_suite": 9,
+        "executed": 9,
+        "passed": 0,
+        "failed": 9,
+        "skipped_or_pending": 0
+      },
+      "runner_verdict": "fail_assertion",
+      "temp_dir_cleaned": true,
+      "hashes_before": {
+        "satellite.js": "8e002cbb823ad9e354c9c3ad17e02b8bab475c74ff1c338fd04e5a008f4f208a",
+        "satellite.spec.js": "cf6e8cc14c1454a3b0b1d81cbeccf022ddbb166aa659c9affc05242f790eae75"
+      },
+      "hashes_after": {
+        "satellite.js": "8e002cbb823ad9e354c9c3ad17e02b8bab475c74ff1c338fd04e5a008f4f208a",
+        "satellite.spec.js": "cf6e8cc14c1454a3b0b1d81cbeccf022ddbb166aa659c9affc05242f790eae75"
+      },
+      "hashes_identical": true,
+      "expected_verdict": "fail_assertion"
+    },
+    "empty_test_selection": {
+      "scenario": "empty_test_selection",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/2s/_7913dyn4hq6rdgs5y1fb4nh0000gn/T/r53_t039_empty_test_selection_w38oohey/jest-output.json -t __NO_SUCH_SATELLITE_TEST__",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 9,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped_or_pending": 9
+      },
+      "runner_verdict": "fail_zero_tests",
+      "temp_dir_cleaned": true,
+      "hashes_before": {
+        "satellite.js": "8e002cbb823ad9e354c9c3ad17e02b8bab475c74ff1c338fd04e5a008f4f208a",
+        "satellite.spec.js": "cf6e8cc14c1454a3b0b1d81cbeccf022ddbb166aa659c9affc05242f790eae75"
+      },
+      "hashes_after": {
+        "satellite.js": "8e002cbb823ad9e354c9c3ad17e02b8bab475c74ff1c338fd04e5a008f4f208a",
+        "satellite.spec.js": "cf6e8cc14c1454a3b0b1d81cbeccf022ddbb166aa659c9affc05242f790eae75"
+      },
+      "hashes_identical": true,
+      "expected_verdict": "fail_zero_tests"
+    }
+  },
+  "all_learner_hashes_identical": true,
+  "all_temp_dirs_cleaned": true
+}
