@@ -1,0 +1,86 @@
+{
+  "task": "R53-T037",
+  "exercise": "exercises/practice/micro-blog",
+  "resolved_paths": {
+    "solution": "micro-blog.js",
+    "test": "micro-blog.spec.js",
+    "example": ".meta/proof.ci.js"
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.13.0",
+    "npm": "11.20.0"
+  },
+  "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/2s/_7913dyn4hq6rdgs5y1fb4nh0000gn/T/r53_t037_micro_blog_j_z9_p1o/jest-output.json",
+  "return_code": 0,
+  "test_counts": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "named_cases": [
+    {
+      "case": "English language short",
+      "input": "Hi",
+      "expected": "Hi",
+      "actual_status": "passed"
+    },
+    {
+      "case": "English language long",
+      "input": "Hello there",
+      "expected": "Hello",
+      "actual_status": "passed"
+    },
+    {
+      "case": "German language short (broth)",
+      "input": "brühe",
+      "expected": "brühe",
+      "actual_status": "passed"
+    }
+  ],
+  "guidance_mentions_intl_segmenter": true,
+  "micro_examples": [
+    {
+      "name": "Intl.Segmenter grapheme segmentation",
+      "input": "Fly 🛫",
+      "expected": {
+        "segments": [
+          "F",
+          "l",
+          "y",
+          " ",
+          "🛫"
+        ],
+        "length": 5
+      },
+      "actual": {
+        "segments": [
+          "F",
+          "l",
+          "y",
+          " ",
+          "🛫"
+        ],
+        "length": 5
+      },
+      "passed": true
+    },
+    {
+      "name": "UTF-16 slice pitfall (splits surrogate pair)",
+      "input": "Fly 🛫",
+      "expected": {
+        "utf16Length": 6,
+        "brokenLength": 5,
+        "lastCodeUnitHex": "D83D",
+        "equalsOriginal": false
+      },
+      "actual": {
+        "utf16Length": 6,
+        "brokenLength": 5,
+        "lastCodeUnitHex": "D83D",
+        "equalsOriginal": false
+      },
+      "passed": true
+    }
+  ]
+}

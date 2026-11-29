@@ -31,3 +31,39 @@ You can read a lot more, and find examples about Unicode strings, on [MDN][MDN].
 [split]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split
 [iterator]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/@@iterator
 [MDN]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_characters_unicode_code_points_and_grapheme_clusters
+
+## Connecting the Specification to JavaScript: Unicode Strings & `Intl.Segmenter`
+
+Among coercion, object identity, and Unicode string handling, the construct central to `truncate` is **Unicode string segmentation** using JavaScript's built-in [`Intl.Segmenter`][intl-segmenter] API.
+
+Because JavaScript strings are sequences of 16-bit UTF-16 code units, indexing or slicing a string directly counts code units rather than user-perceived characters. By default, `new Intl.Segmenter()` segments text into **grapheme clusters** (granularity `'grapheme'`), preserving surrogate pairs (such as emoji) and multi-code-point clusters as single visual units.
+
+### Standalone Example: Segmenting by Grapheme Clusters
+
+```javascript
+const sample = 'Fly 🛫';
+const segments = Array.from(
+  new Intl.Segmenter().segment(sample),
+  ({ segment }) => segment,
+);
+
+// segments -> ['F', 'l', 'y', ' ', '🛫']
+// segments.length -> 5
+```
+
+Here, `'🛫'` (U+1F6EB) is stored as two UTF-16 code units (`\uD83D\uDEEB`), yet `Intl.Segmenter` keeps it together as one segment, giving `5` user-perceived characters.
+
+### Pitfall: Slicing by UTF-16 Code Units (`String.prototype.slice`)
+
+```javascript
+const sample = 'Fly 🛫';
+const broken = sample.slice(0, 5);
+
+// sample.length -> 6
+// broken -> 'Fly \uD83D' (ends with a lone high surrogate, corrupting the emoji)
+// broken === sample -> false
+```
+
+**Why the outcomes differ:** `String.prototype.slice(0, 5)` operates on UTF-16 code units, not Unicode characters. Because `'🛫'` occupies indices `4` and `5`, slicing at index `5` splits the surrogate pair in half and leaves an invalid lone surrogate (`'\uD83D'`). Even iterating by code points (`Array.from(str)`) can split multi-code-point grapheme clusters like `'👨‍👦'`, whereas `Intl.Segmenter` keeps full grapheme clusters intact before you take the first 5.
+
+[intl-segmenter]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter
