@@ -6,27 +6,27 @@ describe('Resistor Colors', () => {
     expect(decodedValue(['brown', 'black'])).toEqual(10);
   });
 
-  xtest('Blue and grey', () => {
+  test('Blue and grey', () => {
     expect(decodedValue(['blue', 'grey'])).toEqual(68);
   });
 
-  xtest('Yellow and violet', () => {
+  test('Yellow and violet', () => {
     expect(decodedValue(['yellow', 'violet'])).toEqual(47);
   });
 
-  xtest('White and red', () => {
+  test('White and red', () => {
     expect(decodedValue(['white', 'red'])).toEqual(92);
   });
 
-  xtest('Orange and orange', () => {
+  test('Orange and orange', () => {
     expect(decodedValue(['orange', 'orange'])).toEqual(33);
   });
 
-  xtest('Ignore additional colors', () => {
+  test('Ignore additional colors', () => {
     expect(decodedValue(['green', 'brown', 'orange'])).toEqual(51);
   });
 
-  xtest('Black and brown, one-digit', () => {
+  test('Black and brown, one-digit', () => {
     expect(decodedValue(['black', 'brown'])).toEqual(1);
   });
 });
