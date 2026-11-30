@@ -1,0 +1,95 @@
+{
+  "task": "R53-T049",
+  "exercise": "exercises/practice/protein-translation",
+  "resolved_paths": {
+    "solution": "protein-translation.js",
+    "test": "protein-translation.spec.js",
+    "example": ".meta/proof.ci.js"
+  },
+  "tool_versions": {
+    "python": "3.13.15",
+    "node": "v26.10.0",
+    "npm": "11.19.1"
+  },
+  "learner_stub_unsolved": true,
+  "maintenance_doc_checks": {
+    "exists": true,
+    "names_runner": true,
+    "names_tool_requirements": true,
+    "explains_isolation": true,
+    "passed": true
+  },
+  "named_cases": [
+    {
+      "case": "Empty RNA sequence results in no proteins",
+      "input": "",
+      "expected": [],
+      "reference_status": "passed",
+      "passed": true
+    },
+    {
+      "case": "Methionine RNA sequence",
+      "input": "AUG",
+      "expected": [
+        "Methionine"
+      ],
+      "reference_status": "passed",
+      "passed": true
+    },
+    {
+      "case": "Phenylalanine RNA sequence 1",
+      "input": "UUU",
+      "expected": [
+        "Phenylalanine"
+      ],
+      "reference_status": "passed",
+      "passed": true
+    }
+  ],
+  "runs": {
+    "reference": {
+      "mode": "reference",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t049_reference_elqg3bp9/jest-output.json",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 29,
+        "executed": 29,
+        "passed": 29,
+        "failed": 0
+      },
+      "verdict": "pass",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true
+    },
+    "failing_impl": {
+      "mode": "failing_impl",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t049_failing_impl_1an_yxz0/jest-output.json",
+      "child_return_code": 1,
+      "counts": {
+        "total_in_suite": 29,
+        "executed": 29,
+        "passed": 0,
+        "failed": 29
+      },
+      "verdict": "fail_assertion",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true
+    },
+    "zero_tests": {
+      "mode": "zero_tests",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t049_zero_tests_poppajmz/jest-output.json -t __NO_SUCH_PROTEIN_TEST__",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 29,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0
+      },
+      "verdict": "fail_zero_tests",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true
+    }
+  },
+  "all_learner_hashes_identical": true,
+  "all_temp_dirs_cleaned": true
+}
