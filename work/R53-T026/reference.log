@@ -1,0 +1,20 @@
+
+Running tests for practice/square-root...
+(node:11569) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS tmp_exercises/practice/square-root/square-root.spec.js
+  Square root
+    ✓ root of 1 (2 ms)
+    ✓ root of 4
+    ✓ root of 5 (1 ms)
+    ✓ root of 81
+    ✓ root of 196
+    ✓ root of 65025
+
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total
+Snapshots:   0 total
+Time:        0.441 s
+Ran all test suites matching tmp_exercises.
+
+exit code: 0
