@@ -1,0 +1,115 @@
+{
+  "inputs": {
+    "exercise": "exercises/practice/split-second-stopwatch",
+    "config": {
+      "solution": [
+        "split-second-stopwatch.js"
+      ],
+      "test": [
+        "split-second-stopwatch.spec.js"
+      ],
+      "example": [
+        ".meta/proof.ci.js"
+      ]
+    },
+    "invalid_fixtures": {
+      "missing reference": {
+        "example": ".meta/absent.js"
+      },
+      "missing test": {
+        "test": "absent.spec.js"
+      },
+      "outside exercise": {
+        "solution": "../outside.js"
+      }
+    }
+  },
+  "versions": {
+    "python": "3.14.7",
+    "node": "v26.13.1",
+    "pnpm": "9.15.2"
+  },
+  "cases_executed": 29,
+  "checks": [
+    {
+      "name": "real metadata",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "fixture: missing reference",
+      "ok": true,
+      "expected": [
+        "example: missing file: .meta/absent.js"
+      ],
+      "actual": [
+        "example: missing file: .meta/absent.js"
+      ]
+    },
+    {
+      "name": "fixture: missing test",
+      "ok": true,
+      "expected": [
+        "test: missing file: absent.spec.js"
+      ],
+      "actual": [
+        "test: missing file: absent.spec.js"
+      ]
+    },
+    {
+      "name": "fixture: outside exercise",
+      "ok": true,
+      "expected": [
+        "solution: outside exercise: ../outside.js"
+      ],
+      "actual": [
+        "solution: outside exercise: ../outside.js"
+      ]
+    },
+    {
+      "name": "rejects zero tests",
+      "ok": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "rejects non-zero exit",
+      "ok": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "rejects assertion failure",
+      "ok": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "reference tests",
+      "ok": true,
+      "expected": {
+        "exit": 0,
+        "total": 29,
+        "passed": 29
+      },
+      "actual": {
+        "exit": 0,
+        "total": 29,
+        "passed": 29
+      }
+    },
+    {
+      "name": "working tree unchanged",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "learner stub unsolved",
+      "ok": true,
+      "expected": true,
+      "actual": true
+    }
+  ]
+}
