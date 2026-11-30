@@ -1,0 +1,119 @@
+{
+  "task": "R53-T046",
+  "exercise": "exercises/practice/eliuds-eggs",
+  "resolved_paths": {
+    "solution": "eliuds-eggs.js",
+    "test": "eliuds-eggs.spec.js",
+    "example": ".meta/proof.ci.js"
+  },
+  "tool_versions": {
+    "python": "3.13.15",
+    "node": "v26.10.0",
+    "npm": "11.19.1"
+  },
+  "learner_stub_unsolved": true,
+  "implementations_structurally_distinct": true,
+  "implementations_assertion_parity": true,
+  "named_cases": [
+    {
+      "case": "0 eggs",
+      "input": 0,
+      "expected": 0,
+      "reference_status": "passed",
+      "alternative_status": "passed",
+      "agreed": true
+    },
+    {
+      "case": "1 egg",
+      "input": 16,
+      "expected": 1,
+      "reference_status": "passed",
+      "alternative_status": "passed",
+      "agreed": true
+    },
+    {
+      "case": "4 eggs",
+      "input": 89,
+      "expected": 4,
+      "reference_status": "passed",
+      "alternative_status": "passed",
+      "agreed": true
+    }
+  ],
+  "runs": {
+    "reference": {
+      "mode": "reference",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t046_reference_b_eeimg3/jest-output.json",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 4,
+        "executed": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "verdict": "pass",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "pass"
+    },
+    "alternative": {
+      "mode": "alternative",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t046_alternative_l6jb325k/jest-output.json",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 4,
+        "executed": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "verdict": "pass",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "pass"
+    },
+    "failing_impl": {
+      "mode": "failing_impl",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t046_failing_impl_bgwnlp5s/jest-output.json",
+      "child_return_code": 1,
+      "counts": {
+        "total_in_suite": 4,
+        "executed": 4,
+        "passed": 0,
+        "failed": 4
+      },
+      "verdict": "fail_assertion",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "fail_assertion"
+    },
+    "zero_tests": {
+      "mode": "zero_tests",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t046_zero_tests_9rfam77q/jest-output.json -t __NO_SUCH_ELIUD_TEST__",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 4,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0
+      },
+      "verdict": "fail_zero_tests",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "fail_zero_tests"
+    }
+  },
+  "hint_audit": {
+    "exists": true,
+    "path": "exercises/practice/eliuds-eggs/.docs/hints.md",
+    "checks": {
+      "mentions_0_eggs": true,
+      "mentions_1_egg": true,
+      "mentions_4_eggs": true,
+      "discusses_tradeoffs": true,
+      "avoids_full_solution_listing": true
+    },
+    "passed": true
+  },
+  "all_learner_hashes_identical": true,
+  "all_temp_dirs_cleaned": true
+}
