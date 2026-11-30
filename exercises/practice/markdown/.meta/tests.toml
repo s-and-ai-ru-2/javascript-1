@@ -39,6 +39,9 @@ description = "with h5 header level"
 [13b5f410-33f5-44f0-a6a7-cfd4ab74b5d5]
 description = "with h6 header level"
 
+# Excluded: reimplemented by 81c0c4db as "h7 header level is a paragraph" with a clearer description.
+# The JavaScript implementation correctly treats ####### as paragraph text, not a header,
+# since HTML only supports h1-h6. The reimplementation preserves this behavior.
 [6dca5d10-5c22-4e2a-ac2b-bd6f21e61939]
 description = "with h7 header level"
 include = false

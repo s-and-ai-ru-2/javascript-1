@@ -1,0 +1,35 @@
+{
+  "task": "R53-T031",
+  "exercise": "exercises/practice/markdown",
+  "tool_versions": {
+    "python": "3.15.2",
+    "node": "v26.13.1",
+    "pnpm": "9.15.2"
+  },
+  "inputs": {
+    "config": "/Users/palakmangla/.gemini/antigravity/scratch/javascript-1/exercises/practice/markdown/.meta/config.json",
+    "solution_substituted": [
+      ".meta/proof.ci.js"
+    ],
+    "test_files": [
+      "markdown.spec.js"
+    ]
+  },
+  "tests_toml": {
+    "total_entries": 18,
+    "included_before": 17,
+    "excluded_before": 1,
+    "included_after": 17,
+    "excluded_after": 1,
+    "excluded_uuids": [
+      "6dca5d10-5c22-4e2a-ac2b-bd6f21e61939"
+    ]
+  },
+  "test_results": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "total": 17,
+    "exit_code": 0
+  }
+}
