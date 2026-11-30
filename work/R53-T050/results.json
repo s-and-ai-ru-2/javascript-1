@@ -1,0 +1,100 @@
+{
+  "task": "R53-T050",
+  "exercise": "exercises/practice/nucleotide-count",
+  "resolved_paths": {
+    "solution": "nucleotide-count.js",
+    "test": "nucleotide-count.spec.js",
+    "example": ".meta/proof.ci.js"
+  },
+  "tool_versions": {
+    "python": "3.13.15",
+    "node": "v26.10.0",
+    "npm": "11.19.1"
+  },
+  "learner_stub_unsolved": true,
+  "named_cases": [
+    {
+      "case": "empty strand",
+      "input": "",
+      "expected": "0 0 0 0",
+      "reference_status": "passed",
+      "passed": true
+    },
+    {
+      "case": "can count one nucleotide in single-character input",
+      "input": "G",
+      "expected": "0 0 1 0",
+      "reference_status": "passed",
+      "passed": true
+    },
+    {
+      "case": "strand with repeated nucleotide",
+      "input": "GGGGGGG",
+      "expected": "0 0 7 0",
+      "reference_status": "passed",
+      "passed": true
+    }
+  ],
+  "runs": {
+    "reference": {
+      "mode": "reference",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t050_reference_zylxiw5y/jest-output.json",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 5,
+        "executed": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "verdict": "pass",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "pass"
+    },
+    "failing_impl": {
+      "mode": "failing_impl",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t050_failing_impl_v7dem6bw/jest-output.json",
+      "child_return_code": 1,
+      "counts": {
+        "total_in_suite": 5,
+        "executed": 5,
+        "passed": 0,
+        "failed": 5
+      },
+      "verdict": "fail_assertion",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "fail_assertion"
+    },
+    "zero_tests": {
+      "mode": "zero_tests",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t050_zero_tests_hz9nolkg/jest-output.json -t __NO_SUCH_NUCLEOTIDE_TEST__",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 5,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0
+      },
+      "verdict": "fail_zero_tests",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "fail_zero_tests"
+    }
+  },
+  "hint_audit": {
+    "exists": true,
+    "path": "exercises/practice/nucleotide-count/.docs/hints.md",
+    "checks": {
+      "mentions_empty_strand": true,
+      "mentions_single_char": true,
+      "mentions_repeated_nuc": true,
+      "has_decision_table": true,
+      "explains_unspecified_behavior": true,
+      "avoids_full_solution_listing": true
+    },
+    "passed": true
+  },
+  "all_learner_hashes_identical": true,
+  "all_temp_dirs_cleaned": true
+}
