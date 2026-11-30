@@ -1,0 +1,21 @@
+{
+  "task": "R53-T032",
+  "exercise": "exercises/practice/twelve-days",
+  "tool_versions": {
+    "python": "3.15.2",
+    "node": "v26.13.1",
+    "pnpm": "9.15.2"
+  },
+  "anchor_cases": [
+    "verse first day a partridge in a pear tree",
+    "verse second day two turtle doves",
+    "verse third day three french hens"
+  ],
+  "test_results": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "total": 15,
+    "exit_code": 0
+  }
+}
