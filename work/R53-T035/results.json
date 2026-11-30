@@ -1,0 +1,74 @@
+{
+  "task": "R53-T035",
+  "exercise": "exercises/practice/book-store",
+  "tool_versions": {
+    "python": "3.15.2",
+    "node": "v26.13.1",
+    "pnpm": "9.15.2"
+  },
+  "test_results": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "total": 17,
+    "exit_code": 0
+  },
+  "groupCost_operations": {
+    "complexity": "O(1)",
+    "domain_bound": "1 <= size <= 5",
+    "ops_per_call": 4
+  },
+  "cost_measurements": [
+    {
+      "name": "single_book",
+      "basket_size": 1,
+      "expected_cost": 800,
+      "repetitions": 7,
+      "batch_iterations": 500,
+      "median_ns_per_call": 117,
+      "all_reps_ns_per_call": [
+        116,
+        208,
+        112,
+        113,
+        192,
+        117,
+        120
+      ]
+    },
+    {
+      "name": "five_different",
+      "basket_size": 5,
+      "expected_cost": 3000,
+      "repetitions": 7,
+      "batch_iterations": 500,
+      "median_ns_per_call": 4888,
+      "all_reps_ns_per_call": [
+        4832,
+        4888,
+        5122,
+        4762,
+        4688,
+        5396,
+        4916
+      ]
+    },
+    {
+      "name": "two_of_each",
+      "basket_size": 10,
+      "expected_cost": 6000,
+      "repetitions": 7,
+      "batch_iterations": 500,
+      "median_ns_per_call": 46573,
+      "all_reps_ns_per_call": [
+        48815,
+        50313,
+        46991,
+        46573,
+        44124,
+        44276,
+        44057
+      ]
+    }
+  ]
+}

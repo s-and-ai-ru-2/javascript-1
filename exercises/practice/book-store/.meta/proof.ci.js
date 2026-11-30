@@ -1,6 +1,11 @@
 const BOOK_PRICE = 800;
 const DISCOUNTS = [1, 0.95, 0.9, 0.8, 0.75];
 
+// O(1) time and space: `groupCost` performs a fixed 4-operation calculation
+// (one subtraction `size - 1`, one array lookup in the 5-element `DISCOUNTS`
+// table, and two multiplications). Invariant: `1 <= size <= 5` (the 5 distinct
+// book titles in the series). Overall `cost(books)` complexity is driven by
+// recursive partitioning in `calculate`, not by `groupCost`.
 const groupCost = (size) => size * BOOK_PRICE * DISCOUNTS[size - 1];
 
 const groupBooks = (books) => {
