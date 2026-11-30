@@ -1,0 +1,32 @@
+
+> @exercism/javascript-killer-sudoku-helper@ test <temporary-copy>/killer-sudoku-helper
+> corepack pnpm jest "--watch=false" "--runInBand" "--json" "--outputFile=<temporary-copy>/jest-results.json" "--runTestsByPath" "<temporary-copy>/killer-sudoku-helper/killer-sudoku-helper.spec.js" "<temporary-copy>/killer-sudoku-helper/contract-cases.probe.spec.js"
+
+(node:29855) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS ./killer-sudoku-helper.spec.js
+  Trivial 1-digit cages
+    ✓ 1 (1 ms)
+    ✓ 2
+    ✓ 3
+    ✓ 4
+    ✓ 5
+    ✓ 6
+    ✓ 7
+    ✓ 8
+    ✓ 9
+  Other cages
+    ✓ Cage with sum 45 contains all digits 1:9 (1 ms)
+    ✓ Cage with only 1 possible combination
+    ✓ Cage with several combinations
+    ✓ Cage with several combinations that is restricted
+
+PASS ./contract-cases.probe.spec.js
+  ✓ contract case output probe (1 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        0.708 s
+Ran all test suites within paths "<temporary-copy>/killer-sudoku-helper/killer-sudoku-helper.spec.js", "<temporary-copy>/killer-sudoku-helper/contract-cases.probe.spec.js".
+Test results written to: ../jest-results.json

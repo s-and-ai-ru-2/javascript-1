@@ -1,0 +1,72 @@
+{
+  "child_exit_code": 0,
+  "exercise_cases": {
+    "executed": 13,
+    "passed": 13,
+    "pending": 0,
+    "tests": [
+      {
+        "name": "Trivial 1-digit cages 1",
+        "status": "passed"
+      },
+      {
+        "name": "Trivial 1-digit cages 2",
+        "status": "passed"
+      },
+      {
+        "name": "Trivial 1-digit cages 3",
+        "status": "passed"
+      },
+      {
+        "name": "Trivial 1-digit cages 4",
+        "status": "passed"
+      },
+      {
+        "name": "Trivial 1-digit cages 5",
+        "status": "passed"
+      },
+      {
+        "name": "Trivial 1-digit cages 6",
+        "status": "passed"
+      },
+      {
+        "name": "Trivial 1-digit cages 7",
+        "status": "passed"
+      },
+      {
+        "name": "Trivial 1-digit cages 8",
+        "status": "passed"
+      },
+      {
+        "name": "Trivial 1-digit cages 9",
+        "status": "passed"
+      },
+      {
+        "name": "Other cages Cage with sum 45 contains all digits 1:9",
+        "status": "passed"
+      },
+      {
+        "name": "Other cages Cage with only 1 possible combination",
+        "status": "passed"
+      },
+      {
+        "name": "Other cages Cage with several combinations",
+        "status": "passed"
+      },
+      {
+        "name": "Other cages Cage with several combinations that is restricted",
+        "status": "passed"
+      }
+    ]
+  },
+  "probe": [
+    {
+      "name": "contract case output probe",
+      "status": "passed"
+    }
+  ],
+  "suites": {
+    "total": 2,
+    "failed": 0
+  }
+}
