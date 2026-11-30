@@ -1,0 +1,133 @@
+{
+  "task": "R53-T047",
+  "exercise": "exercises/practice/flower-field",
+  "resolved_paths": {
+    "solution": "flower-field.js",
+    "test": "flower-field.spec.js",
+    "example": ".meta/proof.ci.js"
+  },
+  "tool_versions": {
+    "python": "3.13.15",
+    "node": "v26.10.0",
+    "npm": "11.19.1"
+  },
+  "learner_stub_unsolved": true,
+  "micro_examples": [
+    {
+      "name": "valid_row_lookup_truthy",
+      "code": "const board = [[' ', '*']]; console.log(Boolean(board[0]));",
+      "expected": "true",
+      "actual": "true",
+      "return_code": 0,
+      "passed": true
+    },
+    {
+      "name": "out_of_bounds_row_falsy",
+      "code": "const board = [[' ', '*']]; console.log(Boolean(board[-1]));",
+      "expected": "false",
+      "actual": "false",
+      "return_code": 0,
+      "passed": true
+    }
+  ],
+  "micro_examples_all_passed": true,
+  "named_cases": [
+    {
+      "case": "handles no rows",
+      "input": [],
+      "expected": [],
+      "reference_status": "passed",
+      "passed": true
+    },
+    {
+      "case": "handles no columns",
+      "input": [
+        ""
+      ],
+      "expected": [
+        ""
+      ],
+      "reference_status": "passed",
+      "passed": true
+    },
+    {
+      "case": "handles no flowers",
+      "input": [
+        "   ",
+        "   ",
+        "   "
+      ],
+      "expected": [
+        "   ",
+        "   ",
+        "   "
+      ],
+      "reference_status": "passed",
+      "passed": true
+    }
+  ],
+  "runs": {
+    "reference": {
+      "mode": "reference",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t047_reference_9s70zd9l/jest-output.json",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 13,
+        "executed": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      "verdict": "pass",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "pass"
+    },
+    "failing_impl": {
+      "mode": "failing_impl",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t047_failing_impl_54ib5af2/jest-output.json",
+      "child_return_code": 1,
+      "counts": {
+        "total_in_suite": 13,
+        "executed": 13,
+        "passed": 0,
+        "failed": 13
+      },
+      "verdict": "fail_assertion",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "fail_assertion"
+    },
+    "zero_tests": {
+      "mode": "zero_tests",
+      "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t047_zero_tests_ou6ypcxe/jest-output.json -t __NO_SUCH_FLOWER_TEST__",
+      "child_return_code": 0,
+      "counts": {
+        "total_in_suite": 13,
+        "executed": 0,
+        "passed": 0,
+        "failed": 0
+      },
+      "verdict": "fail_zero_tests",
+      "temp_dir_cleaned": true,
+      "hashes_identical": true,
+      "expected_verdict": "fail_zero_tests"
+    }
+  },
+  "hint_audit": {
+    "exists": true,
+    "path": "exercises/practice/flower-field/.docs/hints.md",
+    "checks": {
+      "names_construct_coercion": true,
+      "names_adjacentSquareIsOnBoard": true,
+      "contains_micro_examples": true,
+      "contains_expected_output": true,
+      "contains_language_reference_link": true,
+      "mentions_handles_no_rows": true,
+      "mentions_handles_no_columns": true,
+      "mentions_handles_no_flowers": true
+    },
+    "passed": true
+  },
+  "all_learner_hashes_identical": true,
+  "all_temp_dirs_cleaned": true
+}
