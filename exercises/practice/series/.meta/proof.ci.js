@@ -13,9 +13,6 @@ export class Series {
   }
 
   slices(sliceSize) {
-    const result = [];
-    let slice = [];
-
     if (sliceSize < 0) {
       throw new Error('slice length cannot be negative');
     }
@@ -28,14 +25,14 @@ export class Series {
       throw new Error('slice length cannot be greater than series length');
     }
 
-    for (let i = 0; i < this.digits.length - sliceSize + 1; i += 1) {
-      for (let j = 0; j < sliceSize; j += 1) {
-        slice.push(this.digits[i + j]);
-      }
-      result.push(slice);
-      slice = [];
+    // Invariant: 1 <= sliceSize <= this.digits.length, so valid window start
+    // indices span [0, this.digits.length - sliceSize] inclusive.
+    const lastStart = this.digits.length - sliceSize;
+    const windows = [];
+    for (let start = 0; start <= lastStart; start += 1) {
+      windows.push(this.digits.slice(start, start + sliceSize));
     }
 
-    return result;
+    return windows;
   }
 }
