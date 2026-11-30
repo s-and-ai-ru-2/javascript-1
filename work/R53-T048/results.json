@@ -1,0 +1,127 @@
+{
+  "task": "R53-T048",
+  "exercise": "exercises/practice/poker",
+  "resolved_paths": {
+    "solution": [
+      "poker.js"
+    ],
+    "test": [
+      "poker.spec.js"
+    ],
+    "example": [
+      ".meta/proof.ci.js"
+    ],
+    "editor": []
+  },
+  "tool_versions": {
+    "python": "3.13.15",
+    "node": "v26.10.0",
+    "npm": "11.19.1"
+  },
+  "metadata_validation": [
+    {
+      "fixture": "real_config",
+      "expected_valid": true,
+      "actual_valid": true,
+      "resolved_paths": {
+        "solution": [
+          "poker.js"
+        ],
+        "test": [
+          "poker.spec.js"
+        ],
+        "example": [
+          ".meta/proof.ci.js"
+        ],
+        "editor": []
+      },
+      "passed": true
+    },
+    {
+      "fixture": "missing_reference",
+      "expected_valid": false,
+      "expected_reason": "missing_reference_file",
+      "actual_valid": false,
+      "actual_reason": "missing_reference_file",
+      "detail": "Missing example file: .meta/missing-proof.ci.js",
+      "passed": true
+    },
+    {
+      "fixture": "missing_test",
+      "expected_valid": false,
+      "expected_reason": "missing_test_file",
+      "actual_valid": false,
+      "actual_reason": "missing_test_file",
+      "detail": "Missing test file: missing-poker.spec.js",
+      "passed": true
+    },
+    {
+      "fixture": "outside_exercise",
+      "expected_valid": false,
+      "expected_reason": "outside_exercise_path",
+      "actual_valid": false,
+      "actual_reason": "outside_exercise_path",
+      "detail": "Traversal or absolute path in files.editor: ../flower-field/flower-field.js",
+      "passed": true
+    }
+  ],
+  "learner_stub_unsolved": true,
+  "maintenance_doc_checks": {
+    "exists": true,
+    "names_stub": true,
+    "names_reference": true,
+    "names_test": true,
+    "distinguishes_generated": true,
+    "passed": true
+  },
+  "command": "npm test -- --watchAll=false --json --outputFile=/var/folders/xk/dwrr0yd93w14blgj_yyqfkkw0000gn/T/r53_t048_poker_n709219d/jest.json",
+  "return_code": 0,
+  "test_counts": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0
+  },
+  "named_cases": [
+    {
+      "case": "single hand always wins",
+      "input": [
+        "4S 5S 7H 8D JC"
+      ],
+      "expected": [
+        "4S 5S 7H 8D JC"
+      ],
+      "actual_status": "passed",
+      "passed": true
+    },
+    {
+      "case": "highest card out of all hands wins",
+      "input": [
+        "4D 5S 6S 8D 3C",
+        "2S 4C 7S 9H 10H",
+        "3S 4D 5D 6C JH"
+      ],
+      "expected": [
+        "3S 4D 5D 6C JH"
+      ],
+      "actual_status": "passed",
+      "passed": true
+    },
+    {
+      "case": "a tie has multiple winners",
+      "input": [
+        "4D 5S 6S 8D 3C",
+        "2S 4C 7S 9H 10H",
+        "3S 4D 5D 6C JH",
+        "3H 4H 5C 6H JD"
+      ],
+      "expected": [
+        "3S 4D 5D 6C JH",
+        "3H 4H 5C 6H JD"
+      ],
+      "actual_status": "passed",
+      "passed": true
+    }
+  ],
+  "all_learner_hashes_identical": true,
+  "temp_dir_cleaned": true
+}
