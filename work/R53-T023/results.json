@@ -1,0 +1,94 @@
+{
+  "task": "R53-T023",
+  "exercise": "exercises/practice/hello-world",
+  "tool_versions": {
+    "python": "3.15.2",
+    "node": "v26.13.0",
+    "pnpm": "9.15.2",
+    "npm": "11.20.0"
+  },
+  "checks": {
+    "config_resolution": {
+      "status": "PASS",
+      "files": {
+        "solution": ["hello-world.js"],
+        "test": ["hello-world.spec.js"],
+        "example": [".meta/proof.ci.js"]
+      }
+    },
+    "tests_toml": {
+      "status": "PASS",
+      "summary": {
+        "uuid": "af9ffe10-dc13-42d8-a742-e7bdafac449d",
+        "description": "Say Hi!",
+        "include": true
+      }
+    },
+    "maintenance_doc": {
+      "status": "PASS",
+      "path": "docs/maintenance/hello-world.md"
+    },
+    "hints_doc": {
+      "status": "PASS",
+      "path": "exercises/practice/hello-world/.docs/hints.md"
+    },
+    "reference_execution": {
+      "status": "PASS",
+      "exit_code": 0,
+      "test_counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "named_cases_verified": ["Say Hi!"],
+      "input": "hello()",
+      "expected": "Hello, World!",
+      "actual": "Hello, World!"
+    },
+    "mutant_rejection": {
+      "status": "PASS",
+      "exit_code": 1,
+      "test_counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "total": 1
+      },
+      "rejecting_test_uuid": "af9ffe10-dc13-42d8-a742-e7bdafac449d",
+      "rejecting_test_name": "Say Hi!",
+      "input": "hello()",
+      "expected": "Hello, World!",
+      "actual": "Hello World!",
+      "mutant_code": "export const hello = () => 'Hello World!';"
+    },
+    "learner_stub_unsolved": {
+      "status": "PASS",
+      "exit_code": 1,
+      "test_counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "total": 1
+      }
+    },
+    "zero_test_guard": {
+      "status": "PASS",
+      "exit_code": 1,
+      "test_counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "total": 0
+      },
+      "guard_verified": true
+    },
+    "working_tree_integrity": {
+      "status": "PASS",
+      "solution_sha256": "6d7a1860f65c70319235f765103134e18144be9a38b23d64144baadebb2e85a0",
+      "spec_sha256": "40fc182106c6d5cd65107aa3e58973fcdb16c8ad052193d49bd03126260f491c",
+      "proof_sha256": "e7d022708cd248d5aa4d4627ebece8e877f758f8f7c686c260ecc33154f50fbd"
+    }
+  },
+  "status": "SUCCESS"
+}
