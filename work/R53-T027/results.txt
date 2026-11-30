@@ -1,0 +1,24 @@
+node: v26.13.1
+pnpm: 9.15.2
+python: 3.14.7
+
+example input:
+const asNumber = 2 ** 53 + 1;
+const asBigInt = BigInt(2) ** BigInt(53) + BigInt(1);
+
+console.log(String(asNumber));
+console.log(String(asBigInt));
+
+expected output:
+9007199254740992
+9007199254740993
+
+actual output:
+9007199254740992
+9007199254740993
+
+cases executed: 11 (expected 11)
+test exit code: 0
+tests: PASS
+example: PASS
+stub unsolved and unchanged: True
