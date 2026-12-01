@@ -1,0 +1,145 @@
+{
+  "inputs": {
+    "exercise_dir": "exercises/practice/sieve",
+    "config_json": "exercises/practice/sieve/.meta/config.json",
+    "tests_toml": "exercises/practice/sieve/.meta/tests.toml",
+    "resolved_files": {
+      "solution": ["sieve.js"],
+      "test": ["sieve.spec.js"],
+      "example": [".meta/proof.ci.js"]
+    },
+    "package_test_script": "corepack pnpm jest",
+    "test_command": [
+      "corepack",
+      "pnpm",
+      "run",
+      "test",
+      "--watchAll=false",
+      "--verbose",
+      "--json",
+      "--outputFile=<TEMP_DIR>/jest-results.json"
+    ],
+    "test_command_display": "corepack pnpm run test --watchAll=false --verbose --json --outputFile=<TEMP_DIR>/jest-results.json",
+    "target_uuids": [
+      "88529125-c4ce-43cc-bb36-1eb4ddd7b44f",
+      "4afe9474-c705-4477-9923-840e1024cc2b",
+      "974945d8-8cd9-4f00-9463-7d813c7f17b7"
+    ]
+  },
+  "expected_vs_actual": [
+    {
+      "uuid": "88529125-c4ce-43cc-bb36-1eb4ddd7b44f",
+      "canonical_description": "no primes under two",
+      "jest_test_name": "no primes under two",
+      "input": 1,
+      "expected": [],
+      "actual": {
+        "jest_status": "passed",
+        "node_output": []
+      }
+    },
+    {
+      "uuid": "4afe9474-c705-4477-9923-840e1024cc2b",
+      "canonical_description": "find first prime",
+      "jest_test_name": "finds first prime",
+      "input": 2,
+      "expected": [2],
+      "actual": {
+        "jest_status": "passed",
+        "node_output": [2]
+      }
+    },
+    {
+      "uuid": "974945d8-8cd9-4f00-9463-7d813c7f17b7",
+      "canonical_description": "find primes up to 10",
+      "jest_test_name": "finds primes up to 10",
+      "input": 10,
+      "expected": [2, 3, 5, 7],
+      "actual": {
+        "jest_status": "passed",
+        "node_output": [2, 3, 5, 7]
+      }
+    }
+  ],
+  "tool_versions": {
+    "python": "3.9.6",
+    "toml_backend": "builtin-fallback:strict-toml-subset",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "corepack": "0.36.0",
+    "pnpm": "9.15.2",
+    "jest": "30.1.3",
+    "jest_declared": "^30.2.0"
+  },
+  "canonical_counts": {
+    "original": {
+      "total": 5,
+      "included": 5,
+      "excluded": 0
+    },
+    "final": {
+      "total": 5,
+      "included": 5,
+      "excluded": 0
+    }
+  },
+  "executed_test_counts": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "pending": 0,
+    "success": true
+  },
+  "verification_results": {
+    "toml_parsed": true,
+    "canonical_counts_unchanged": true,
+    "config_resolved": true,
+    "temp_copy_created": true,
+    "reference_solution_injected_in_temp_only": true,
+    "child_returncode": 0,
+    "zero_test_check_passed": true,
+    "test_failures_none": true,
+    "named_cases_verified": true,
+    "learner_stub_unsolved": true,
+    "original_learner_solution_unchanged": true,
+    "overall_status": "PASS",
+    "test_stdout": "\n> @exercism/javascript-sieve@ test <TEMP_DIR>/sieve\n> corepack pnpm jest \"--watchAll=false\" \"--verbose\" \"--json\" \"--outputFile=<TEMP_DIR>/jest-results.json\"\n\n",
+    "test_stderr": "(node:2843) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\nPASS ./sieve.spec.js\n  Sieve\n    \u2713 no primes under two (1 ms)\n    \u2713 finds first prime\n    \u2713 finds primes up to 10\n    \u2713 limit is prime\n    \u2713 finds primes up to 1000 (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       5 passed, 5 total\nSnapshots:   0 total\nTime:        0.226 s\nRan all test suites.\nTest results written to: ../../../../../../../..<TEMP_DIR>/jest-results.json\n",
+    "learner_solution_sha256": {
+      "exercises/practice/sieve/sieve.js": "6e2420e5a9cbdaf587662f41f94a4251d1750ad7709a3298136da6f13a0fd257"
+    },
+    "all_failure_conditions_rejected": true
+  },
+  "failure_condition_checks": [
+    {
+      "condition": "zero_executed_tests",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "AssertionError: Enabled Jest test not found for 'no primes under two'"
+    },
+    {
+      "condition": "failed_test",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "ERROR: test command failed with exit code 1"
+    },
+    {
+      "condition": "nonzero_child_exit",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "ERROR: test command failed with exit code 2"
+    },
+    {
+      "condition": "incorrect_expected_output",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "AssertionError: Expected value mismatch for 'finds primes up to 10': spec has [2, 3, 5], expected [2, 3, 5, 7]"
+    },
+    {
+      "condition": "modified_learner_solution",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "ERROR: named case verification or learner immutability check failed"
+    }
+  ]
+}

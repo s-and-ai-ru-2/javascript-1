@@ -3,12 +3,15 @@
 # so comments can be added in a "comment" key.
 
 [88529125-c4ce-43cc-bb36-1eb4ddd7b44f]
+# primes(1) calls sieve(1), which hits `if (n <= 1) { return []; }` before building the 2..n candidate range.
 description = "no primes under two"
 
 [4afe9474-c705-4477-9923-840e1024cc2b]
+# primes(2) runs newArrayWithRange(2, 2) -> [2]; one do...while pass shifts 2 into primes and filter(indivisibleBy, 2) yields [].
 description = "find first prime"
 
 [974945d8-8cd9-4f00-9463-7d813c7f17b7]
+# primes(10) builds [2..10] and repeats shift() + filter(indivisibleBy, prime) via `value % this !== 0`, leaving [2, 3, 5, 7].
 description = "find primes up to 10"
 
 [2e2417b7-3f3a-452a-8594-b9af08af6d82]
