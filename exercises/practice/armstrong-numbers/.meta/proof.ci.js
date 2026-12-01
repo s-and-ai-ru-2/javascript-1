@@ -1,12 +1,13 @@
 export const isArmstrongNumber = (input) => {
-  const bigInput = BigInt(input);
+  // Normalize to BigInt so String(target) preserves exact digits beyond Number.MAX_SAFE_INTEGER.
+  const target = BigInt(input);
+  const digits = [...String(target)];
+  const exponent = BigInt(digits.length);
 
-  const digits = [...String(bigInput)];
-
-  const sum = digits.reduce(
-    (total, current) => total + BigInt(current) ** BigInt(digits.length),
-    BigInt(0),
+  const digitPowerSum = digits.reduce(
+    (sum, digit) => sum + BigInt(digit) ** exponent,
+    0n,
   );
 
-  return sum === bigInput;
+  return digitPowerSum === target;
 };
