@@ -1,3 +1,15 @@
+/**
+ * Generates ascending Western scales over a fixed 12-pitch chromatic table.
+ *
+ * Complexity & invariants:
+ * - Constructor: O(1) time and space — `sharpStart` (14 tonics) and `accidental`
+ *   (12 pitches) have fixed domain bounds.
+ * - `generateScale(intervals)` / `chromatic()` / `interval(intervals)`: O(N) time
+ *   and O(N) space for `N = intervals.length` (producing `N + 1` notes). Within
+ *   one ascending octave (sum of steps <= 12, `N` in 1..12; `chromatic()` uses
+ *   `N = 11`), execution is bounded by a small constant; `this.index` advances
+ *   modulo 12 across the selected 12-note array.
+ */
 export class Scale {
   constructor(tonic) {
     this.tonic = tonic;

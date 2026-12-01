@@ -1,0 +1,126 @@
+{
+  "overall_status": "PASS",
+  "tool_versions": {
+    "python": "3.9.6",
+    "node": "v26.13.1",
+    "pnpm": "9.15.2",
+    "corepack": "0.36.0",
+    "jest": "30.1.3"
+  },
+  "inputs": {
+    "exercise_dir": "exercises/practice/scale-generator",
+    "resolved_files": {
+      "solution": ["scale-generator.js"],
+      "test": ["scale-generator.spec.js"],
+      "example": [".meta/proof.ci.js"]
+    },
+    "test_command": [
+      "corepack",
+      "pnpm",
+      "run",
+      "test",
+      "--watchAll=false",
+      "--verbose",
+      "--json",
+      "--outputFile=<TEMP_DIR>/jest-results.json"
+    ]
+  },
+  "executed_test_counts": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "pending": 0,
+    "success": true
+  },
+  "named_case_statuses": {
+    "Chromatic scale with sharps": "passed",
+    "Chromatic scale with flats": "passed",
+    "Chromatic scale with sharps from D": "passed"
+  },
+  "scaling_study": {
+    "repetitions": 7,
+    "batch_iterations_per_rep": 5000,
+    "cases": [
+      {
+        "label": "Pentatonic (N=5)",
+        "n": 5,
+        "op_counts": {
+          "sharpStart_checks": 3,
+          "accidental_indexOf_checks": 1,
+          "interval_steps": 5,
+          "output_notes": 6
+        },
+        "repetitions_per_call_ns": [260, 189, 184, 153, 154, 142, 131],
+        "median_per_call_ns": 154
+      },
+      {
+        "label": "Simple major scale (N=7)",
+        "n": 7,
+        "op_counts": {
+          "sharpStart_checks": 13,
+          "accidental_indexOf_checks": 4,
+          "interval_steps": 7,
+          "output_notes": 8
+        },
+        "repetitions_per_call_ns": [162, 184, 164, 164, 211, 188, 164],
+        "median_per_call_ns": 164
+      },
+      {
+        "label": "Chromatic scale with sharps (N=11)",
+        "n": 11,
+        "op_counts": {
+          "sharpStart_checks": 13,
+          "accidental_indexOf_checks": 4,
+          "interval_steps": 11,
+          "output_notes": 12
+        },
+        "repetitions_per_call_ns": [223, 216, 214, 214, 261, 289, 204],
+        "median_per_call_ns": 216
+      }
+    ],
+    "node_startup_plus_compile_ms_samples": [
+      77.49, 75.21, 77.77, 127.38, 82.51
+    ],
+    "node_startup_plus_compile_median_ms": 77.77
+  },
+  "verification_results": {
+    "learner_stub_unsolved": true,
+    "original_learner_solution_unchanged": true,
+    "learner_solution_sha256": {
+      "exercises/practice/scale-generator/scale-generator.js": "c03d45706359d7a9d915749674b3682c5c947dc17fd3505877a927f43c3a5d59"
+    },
+    "named_cases_verified": true
+  },
+  "failure_condition_checks": [
+    {
+      "condition": "zero_executed_tests",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "ERROR: test command failed with exit code 1"
+    },
+    {
+      "condition": "failed_test",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "ERROR: test command failed with exit code 1"
+    },
+    {
+      "condition": "nonzero_child_exit",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "ERROR: test command failed with exit code 2"
+    },
+    {
+      "condition": "incorrect_output_before_timing",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "AssertionError: Domain study Node run failed: AssertionError [ERR_ASSERTION]: Correctness check failed for Pentatonic (N=5)"
+    },
+    {
+      "condition": "modified_learner_solution",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "ERROR: original learner solution file was modified"
+    }
+  ]
+}
